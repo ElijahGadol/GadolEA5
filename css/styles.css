@@ -1,0 +1,365 @@
+/* Turning Point Dental Studio
+   Palette: lavender, coral, air-force blue, ink black, graphite */
+
+:root {
+  --lavender: #D8DDEF;
+  --coral: #C8282E;
+  --blue: #4F7080;
+  --ink: #02111B;
+  --graphite: #3C3744;
+}
+
+
+/* ---------- Basics ---------- */
+
+/* Padding and borders count toward an element's width */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+/* Every block of text gets the same space underneath */
+h1, h2, h3, p, ul, blockquote {
+  margin: 0 0 1rem 0;
+}
+
+h1, h2, h3, blockquote, .brand {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+h1, h2, h3 {
+  color: var(--ink);
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+/* Short lines are easier to read */
+p {
+  max-width: 40rem;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+a {
+  color: var(--ink);
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+.column img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+
+/* ---------- Layout ---------- */
+
+/* Keeps content centered and not too wide */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 60px 0;
+}
+
+/* Columns are stacked on small screens.
+   They sit side by side on wide screens (see the bottom of this file). */
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 1rem;
+}
+
+
+/* ---------- Header and navigation ---------- */
+
+/* Hidden off-screen until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+  padding: 10px;
+  background: var(--ink);
+  color: white;
+}
+
+header {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--lavender);
+}
+
+/* Logo on the left, menu button on the right.
+   The links drop onto their own line when the menu is open. */
+header .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+
+/* The navigation is a blue bar with white links.
+   On small screens it stays hidden until the menu button is clicked.
+   (js/menu.js adds the "open" class.) */
+nav {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 10px;
+  background: var(--blue);
+}
+
+nav.open {
+  display: flex;
+}
+
+nav a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Underline on hover, keyboard focus and the current page */
+nav a:hover,
+nav a:focus,
+nav a.current {
+  text-decoration: underline;
+}
+
+
+/* ---------- Colored bands ---------- */
+
+.hero,
+.cta {
+  background: var(--lavender);
+}
+
+.trust {
+  padding: 25px 0;
+  background: var(--ink);
+  color: white;
+}
+
+.trust ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: bold;
+}
+
+.quote {
+  background: var(--blue);
+  color: white;
+}
+
+.quote blockquote {
+  font-size: 2rem;
+}
+
+.quote p {
+  margin: 0;
+  font-weight: bold;
+}
+
+footer {
+  padding: 40px 0;
+  background: var(--ink);
+  color: white;
+}
+
+
+/* ---------- Cards, buttons and notes ---------- */
+
+.card {
+  padding: 25px 20px;
+  background: var(--lavender);
+  border-top: 5px solid var(--coral);
+}
+
+.card h2 {
+  font-size: 1.5rem;
+}
+
+.card blockquote {
+  font-size: 1.2rem;
+}
+
+/* All buttons share the same size and shape */
+.button,
+.button-secondary,
+.menu-button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--blue);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button,
+.button-secondary {
+  margin: 0 15px 10px 0;
+}
+
+/* Primary: solid blue, turns pale on hover and focus */
+.button {
+  background: var(--blue);
+  color: white;
+}
+
+.button:hover,
+.button:focus {
+  background: #F0F8FF;
+  color: var(--blue);
+}
+
+/* Secondary: white with a blue outline, turns coral on hover and focus */
+.button-secondary,
+.menu-button {
+  background: white;
+  color: var(--blue);
+}
+
+.button-secondary:hover,
+.button-secondary:focus,
+.menu-button:hover,
+.menu-button:focus {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+/* The menu button shows only the hamburger icon */
+.menu-button {
+  padding: 6px 14px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.note {
+  font-size: 0.85rem;
+}
+
+
+/* ---------- Price tables ---------- */
+
+table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 0;
+  border-bottom: 1px solid white;
+}
+
+th {
+  font-weight: normal;
+  text-align: left;
+}
+
+td {
+  font-weight: bold;
+  text-align: right;
+}
+
+
+/* ---------- Contact form ---------- */
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+/* "font: inherit" makes the fields use the page font */
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 1px solid var(--graphite);
+  border-radius: 4px;
+  font: inherit;
+}
+
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 800px) {
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  /* The links are always visible, so the menu button is hidden */
+  .menu-button {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding: 12px 25px;
+    gap: 25px;
+  }
+
+  .columns {
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .column {
+    flex: 1;
+  }
+}
